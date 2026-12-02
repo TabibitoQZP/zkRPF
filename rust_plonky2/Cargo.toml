@@ -1,0 +1,20 @@
+[package]
+name = "zkrpf-plonky2"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "zkrpf_plonky2"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+python = ["dep:pyo3", "pyo3/extension-module"]
+
+[dependencies]
+anyhow = "1"
+plonky2 = "1.1.0"
+pyo3 = { version = "0.22", optional = true }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

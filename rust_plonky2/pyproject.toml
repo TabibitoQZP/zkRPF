@@ -1,0 +1,20 @@
+[project]
+name = "zkrpf-plonky2"
+version = "0.1.0"
+description = "Plonky2 proof prototype for zkRPF."
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["maturin[patchelf]>=1.9,<2"]
+build-backend = "maturin"
+
+[dependency-groups]
+dev = [
+    "maturin[patchelf]>=1.9,<2",
+]
+
+[tool.maturin]
+manifest-path = "Cargo.toml"
+module-name = "zkrpf_plonky2._native"
+python-source = "../python"
+features = ["python"]
